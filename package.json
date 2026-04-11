@@ -5,7 +5,11 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "rag": "node rag-example.js"
+    "rag": "node rag-example.js",
+    "doubao-rag": "node doubao-rag-example.js",
+    "type-check": "echo 'No type check configured' && exit 0",
+    "lint": "echo 'No lint configured' && exit 0",
+    "test": "echo 'No tests configured' && exit 0"
   },
   "dependencies": {
     "langchain": "^1.0.0",

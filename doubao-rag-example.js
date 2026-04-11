@@ -114,7 +114,7 @@ async function runDoubaoRAGDemo() {
 }
 
 // Run demo if executed directly
-if (typeof process !== 'undefined' && process.argv[1] === import.meta.url.replace('file://', '')) {
+if (process.argv[1] === import.meta.url.replace('file://', '')) {
   await runDoubaoRAGDemo();
 }
 

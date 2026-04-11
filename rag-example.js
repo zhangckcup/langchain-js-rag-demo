@@ -3,9 +3,7 @@
 
 import 'dotenv/config';
 import { ChatDeepSeek } from "@langchain/deepseek";
-import { createAgent, tool } from "@langchain/langchain/agents";
-import { MemoryVectorStore } from "@langchain/classic/vectorstores/memory";
-import { OpenAIEmbeddings } from "@langchain/openai"; // Note: You can also use other embedding models
+import { createAgent, tool } from "langchain";
 import * as z from "zod";
 
 // For demonstration purposes, we'll create a simple in-memory knowledge base
@@ -27,14 +25,8 @@ const sampleDocuments = [
   }
 ];
 
-// Initialize embeddings (you can replace with DeepSeek embeddings if available)
-// For now, using OpenAI embeddings as an example
-const embeddings = new OpenAIEmbeddings({
-  apiKey: process.env.OPENAI_API_KEY, // You'll need an OpenAI API key for embeddings
-});
-
-// Alternative: If you want to use a simpler approach without external embeddings,
-// you can create a mock retriever function
+// Keyword-based retriever — stand-in for a real vector store.
+// See doubao-rag-example.js for a version backed by semantic embeddings.
 async function mockRetriever(query) {
   // Simple keyword-based retrieval for demonstration
   const queryLower = query.toLowerCase();
