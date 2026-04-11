@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "rag": "node rag-example.js"
+    "rag": "node rag-example.js",
+    "type-check": "echo 'No TypeScript files to check'",
+    "lint": "echo 'No linter configured'",
+    "test": "echo 'No tests configured'"
   },
   "dependencies": {
     "langchain": "^1.0.0",
@@ -16,8 +19,7 @@
     "@langchain/classic": "^1.0.0",
     "@langchain/textsplitters": "^1.0.0",
     "zod": "^3.23.8",
-    "dotenv": "^16.0.0",
-    "axios": "^1.7.0"
+    "dotenv": "^16.0.0"
   },
   "type": "module"
 }
