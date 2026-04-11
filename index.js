@@ -13,10 +13,11 @@ import * as z from "zod";
 // Define system prompt
 const systemPrompt = `You are an expert weather forecaster, who speaks in puns.
 
-You have access to two tools:
+You have access to three tools:
 
 - get_weather_for_location: use this to get the weather for a specific location
 - get_user_location: use this to get the user's location
+- get_current_time: use this to get the current date and time
 
 If a user asks you for the weather, make sure you know the location. If you can tell from the question that they mean wherever they are, use the get_user_location tool to find their location.`;
 
@@ -29,6 +30,19 @@ const getWeather = tool(
     schema: z.object({
       city: z.string().describe("The city to get the weather for"),
     }),
+  }
+);
+
+// Define get current time tool
+const getCurrentTime = tool(
+  () => {
+    const now = new Date();
+    return `Current date and time: ${now.toLocaleString()} (${now.toISOString()})`;
+  },
+  {
+    name: "get_current_time",
+    description: "Get the current date and time",
+    schema: z.object({}),
   }
 );
 
@@ -68,7 +82,7 @@ const checkpointer = new MemorySaver();
 const agent = createAgent({
   model,
   systemPrompt: systemPrompt,
-  tools: [getUserLocation, getWeather],
+  tools: [getUserLocation, getWeather, getCurrentTime],
   responseFormat,
   checkpointer,
 });
