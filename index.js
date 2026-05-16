@@ -121,6 +121,8 @@ async function runAgent() {
     
     console.log("Second response:");
     console.log(thankYouResponse.structuredResponse);
+    console.log("\nConversation history (should include prior turn):");
+    console.log(thankYouResponse.messages.map(m => `[${m._getType()}] ${m.content}`).join("\n"));
     
   } catch (error) {
     console.error("Error running agent:", error);
