@@ -1,23 +1,35 @@
 {
   "name": "langchain-quickstart",
   "version": "1.0.0",
-  "description": "LangChain JavaScript Quickstart Example with latest version 1.x and DeepSeek",
-  "main": "index.js",
+  "description": "TypeScript AI Agent 框架对比示例项目",
+  "main": "index.ts",
+  "type": "module",
   "scripts": {
-    "start": "node index.js",
-    "rag": "node rag-example.js"
+    "dev": "tsx index.ts",
+    "openai-agent": "tsx src/01-openai-agents-sdk.ts",
+    "langchain-agent": "tsx src/02-langchain-agent.ts",
+    "vercel-ai-agent": "tsx src/03-vercel-ai-sdk.ts",
+    "mastra-agent": "tsx src/04-mastra-agent.ts",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "langchain": "^1.0.0",
-    "@langchain/langgraph": "^1.0.0",
-    "@langchain/core": "^1.0.0",
-    "@langchain/deepseek": "^1.0.0",
-    "@langchain/community": "^1.0.0",
-    "@langchain/classic": "^1.0.0",
-    "@langchain/textsplitters": "^1.0.0",
+    "langchain": "^0.3.0",
+    "@langchain/langgraph": "^0.0.0",
+    "@langchain/core": "^0.3.0",
+    "@langchain/deepseek": "^0.0.0",
+    "@langchain/community": "^0.3.0",
+    "@langchain/openai": "^0.3.0",
     "zod": "^3.23.8",
     "dotenv": "^16.0.0",
-    "axios": "^1.7.0"
+    "axios": "^1.7.0",
+    "openai": "^4.67.0",
+    "ai": "^3.4.0",
+    "@ai-sdk/openai": "^0.0.0",
+    "@mastra/core": "^0.0.0"
   },
-  "type": "module"
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0"
+  }
 }
